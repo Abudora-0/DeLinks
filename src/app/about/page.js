@@ -62,11 +62,11 @@ export default function About() {
 
           <div className="brut p-7">
             <h2 className="text-base font-black uppercase tracking-wide text-[#111] mb-3">
-              ★ Open source
+              ★ Source code
             </h2>
             <p className="text-[#3d3a33] text-sm leading-relaxed font-medium mb-6">
-              DeLinks is an open-source project. Feel free to explore the code, fork it, or
-              contribute to make it even better.
+              The code is public, so you can read how DeLinks works. Bug reports and pull
+              requests are welcome.
             </p>
             <a
               href="https://github.com/Abudora-0/DeLinks"

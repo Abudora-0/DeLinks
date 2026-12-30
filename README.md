@@ -1,82 +1,42 @@
 # DeLinks
 
-A clean, minimal URL shortener that lets you create custom short links instantly. No account required.
+**English** | [اردو](README.ur.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [Español](README.es.md)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Deployed on Netlify](https://img.shields.io/badge/Deployed_on-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://delink.netlify.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+A URL shortener where you pick the alias yourself. No account is needed.
 
-**Live demo:** [https://delink.netlify.app/](https://delink.netlify.app/)
-
----
-
-## About
-
-DeLinks takes any long URL and turns it into a short, shareable link with a custom alias of your choice. Built with Next.js and MongoDB, links are persisted in the cloud and redirect instantly when visited. No signups, no premium tiers. Just paste, alias, and share.
-
-`Free Forever` `No Signup` `Custom Aliases` `Instant Redirects` `Cloud Persisted`
-
----
+**Live demo:** https://delink.netlify.app/
 
 ## Features
 
-- **Instant generation**: create a short link in under a second
-- **Custom aliases**: choose your own memorable short URL instead of random characters
-- **No account needed**: zero friction, no signup required
-- **Redirect engine**: visiting a short link redirects to the original URL instantly
-- **Free forever**: no usage limits or hidden tiers
-- **Persistent storage**: all links saved to MongoDB Atlas
+- Paste a long link, choose an alias and get a short link that redirects to it
+- Aliases use letters, numbers, `-` and `_`, up to 50 characters. Names used by the app's own pages are reserved
+- Only web addresses are accepted
+- Short links use whatever domain serves the app, so there is no host setting to configure
 
----
+## Built with
 
-## Tech Stack
+Next.js 16, React 19, MongoDB Atlas and Tailwind CSS 3, hosted on Netlify.
 
-| Technology | Purpose |
-|---|---|
-| Next.js 16 | Full-stack React framework |
-| React 19 | UI library |
-| MongoDB Atlas | Cloud database for storing links |
-| Tailwind CSS | Styling |
-| Netlify | Hosting and deployment |
-
----
-
-## Getting Started
+## Run it locally
 
 ```bash
-# Clone the repository
 git clone https://github.com/Abudora-0/DeLinks.git
 cd DeLinks
-
-# Install dependencies
 npm install
-
-# Set up environment variables
-cp .env.example .env.local
-# Add your MONGODB_URI
-
-# Start development server
+cp .env.example .env.local   # then set MONGODB_URI
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Then open http://localhost:3000. The only environment variable is `MONGODB_URI`, your MongoDB connection string.
 
----
+## Keeping the free database awake
 
-## Environment Variables
+A [scheduled GitHub Action](.github/workflows/keep-alive.yml) pings the database once a week so a free Atlas cluster does not get paused. It needs a repository secret called `MONGODB_URI`.
 
-```env
-MONGODB_URI=your_mongodb_connection_string
-```
+## Contributing and security
 
-The short-link base URL is taken from the domain serving the app at runtime,
-so no host/URL variable is needed — it works on any domain automatically.
-
----
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+All rights reserved. The code is public so you can read it, but you may not copy, change, redistribute or sell it without written permission. See [LICENSE](LICENSE).
