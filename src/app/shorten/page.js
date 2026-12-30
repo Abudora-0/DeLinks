@@ -46,7 +46,7 @@ export default function Shorten() {
       const data = await res.json().catch(() => ({}))
 
       if (res.ok && data.success) {
-        setGenerated(`${origin}/${shorturl}`)
+        setGenerated(`${origin}/${shorturl.trim()}`)
         setUrl('')
         setShorturl('')
       } else {

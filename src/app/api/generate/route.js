@@ -2,6 +2,21 @@ import getClientPromise from "@/lib/mongodb"
 
 export const dynamic = "force-dynamic"
 
+// aliases that would be shadowed by a real page or file
+const RESERVED = ["about", "shorten", "api", "favicon.ico", "favicon.svg"]
+const ALIAS = /^[A-Za-z0-9_-]{1,50}$/
+
+function isWebAddress(value) {
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`)
+    return ["http:", "https:"].includes(url.protocol) && url.hostname.includes(".")
+  } catch {
+    return false
+  }
+}
+
+const reject = (message, status = 400) => Response.json({ success: false, message }, { status })
+
 async function getCollection() {
   const client = await getClientPromise()
   return client.db("Delinks").collection("url")
@@ -31,12 +46,10 @@ export async function POST(request) {
   const url = typeof body?.url === "string" ? body.url.trim() : ""
   const shorturl = typeof body?.shorturl === "string" ? body.shorturl.trim() : ""
 
-  if (!url || !shorturl) {
-    return Response.json(
-      { success: false, message: "Enter both a URL and an alias." },
-      { status: 400 }
-    )
-  }
+  if (!url || !shorturl) return reject("Enter both a URL and an alias.")
+  if (!isWebAddress(url)) return reject("That does not look like a web address.")
+  if (!ALIAS.test(shorturl)) return reject("Aliases can use letters, numbers, - and _ (up to 50).")
+  if (RESERVED.includes(shorturl.toLowerCase())) return reject("That alias is reserved.", 409)
 
   // One transparent retry: the first DB call after a cold start can time out
   // before Atlas server selection finishes. The retry reuses the warm pool.
